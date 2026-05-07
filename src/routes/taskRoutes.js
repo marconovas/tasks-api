@@ -5,7 +5,7 @@ const router = Router();
 
 router.get("/", getTasks);
 router.post("/", createTask);
-router.put("/:id/edit", editTask);
-router.delete("/:id/delete", deleteTask);
+router.put("/:id", editTask);
+router.delete("/:id", deleteTask);
 
 export default router;

@@ -8,7 +8,7 @@ export async function getTasks (req, res) {
     } catch(error) {
         console.log(error);
         res.status(500).json({
-            message: "Erorr del servidor"
+            message: "Error del servidor"
         })
     }
 }
@@ -37,7 +37,7 @@ export async function editTask (req, res) {
     const { title } = req.body;
     const taskId = parseInt(req.params.id);
 
-    if(!title || isNaN(taskId)){
+    if(isNaN(taskId)){
         return res.status(400).json({
             message: "ID inválido."
         })

@@ -4,9 +4,11 @@ export async function tasks () {
     return await prisma.task.findMany();
 }
 
-export async function create (data) {
+export async function create (title) {
     return prisma.task.create({
-        data
+        data: {
+            title
+        }
     });
 }
 
@@ -18,7 +20,7 @@ export async function modify (id, data) {
 }
 
 export async function remove (id) {
-    const result =  prisma.task.deleteMany({
+    const result =  await prisma.task.deleteMany({
         where: { id }
     });
 
