@@ -34,7 +34,7 @@ export async function createTask (req, res) {
 }
 
 export async function editTask (req, res) {
-    const { title } = req.body;
+    const  data  = req.body;
     const taskId = parseInt(req.params.id);
 
     if(isNaN(taskId)){
@@ -44,7 +44,7 @@ export async function editTask (req, res) {
     }
 
     try{
-        const task = await taskService.modify(taskId, { title });
+        const task = await taskService.modify(taskId, data);
         
         res.status(200).json(task);
 
